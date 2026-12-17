@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EzERD - Mermaid ER Diagram to PNG</title>
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- TOP NAVIGATION -->
+    <header class="navbar">
+      <div class="brand">
+        <div class="brand-icon">ER</div>
+        <span>EzERD</span>
+        <span class="brand-badge">Linux</span>
+      </div>
+
+      <div class="nav-center">
+        <select id="sample-select" title="Choose a diagram sample template"></select>
+        <button id="btn-open-file" title="Open Mermaid file (*.mmd, *.txt)">📂 Open</button>
+        <button id="btn-save-file" title="Save Mermaid code to disk">💾 Save Code</button>
+      </div>
+
+      <div class="nav-right">
+        <button id="btn-copy-png" title="Copy high-resolution PNG to clipboard">📋 Copy PNG</button>
+        <button id="btn-quick-save" class="btn-success" title="Instant save PNG to ~/Downloads/">⚡ Quick Save (Downloads)</button>
+        <button id="btn-export-png" class="btn-primary" title="Export PNG with Save As Dialog">💾 Export PNG...</button>
+        <button id="btn-export-svg" title="Export Vector SVG">SVG</button>
+      </div>
+    </header>
+
+    <!-- MAIN WORKSPACE -->
+    <div class="workspace">
+      <!-- LEFT: CODE EDITOR -->
+      <section class="editor-panel">
+        <div class="panel-header">
+          <span>Mermaid Code</span>
+          <div class="status-indicator" id="status-indicator">
+            <span class="dot" id="status-dot"></span>
+            <span id="status-text">Ready</span>
+          </div>
+        </div>
+
+        <div class="editor-wrapper">
+          <div class="line-numbers" id="line-numbers">1</div>
+          <textarea id="code-input" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea>
+        </div>
+
+        <div class="editor-footer">
+          <div class="settings-grid">
+            <div class="setting-item">
+              <label for="export-scale">PNG Resolution</label>
+              <select id="export-scale">
+                <option value="1">1x (Standard)</option>
+                <option value="2" selected>2x (Crisp Retina)</option>
+                <option value="3">3x (Ultra HD / Print)</option>
+                <option value="4">4x (4K Ultra-Sharp)</option>
+              </select>
+            </div>
+
+            <div class="setting-item">
+              <label for="bg-color">Background</label>
+              <select id="bg-color">
+                <option value="#0f172a" selected>Dark Slate (#0f172a)</option>
+                <option value="#000000">Deep Black (#000000)</option>
+                <option value="#ffffff">Pure White (#ffffff)</option>
+                <option value="#1e293b">Navy Grey (#1e293b)</option>
+                <option value="transparent">Transparent</option>
+              </select>
+            </div>
+
+            <div class="setting-item">
+              <label for="mermaid-theme">Mermaid Theme</label>
+              <select id="mermaid-theme">
+                <option value="dark" selected>Dark</option>
+                <option value="default">Default</option>
+                <option value="neutral">Neutral</option>
+                <option value="forest">Forest</option>
+                <option value="base">Base</option>
+              </select>
+            </div>
+
+            <div class="setting-item">
+              <label for="canvas-padding">Padding</label>
+              <select id="canvas-padding">
+                <option value="20">20 px</option>
+                <option value="40" selected>40 px</option>
+                <option value="60">60 px</option>
+                <option value="80">80 px</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: LIVE CANVAS & PREVIEW -->
+      <section class="preview-panel">
+        <div class="canvas-toolbar">
+          <div class="zoom-controls">
+            <button id="btn-zoom-out" title="Zoom Out">−</button>
+            <span class="zoom-label" id="zoom-label">100%</span>
+            <button id="btn-zoom-in" title="Zoom In">+</button>
+            <button id="btn-zoom-reset" title="Reset Zoom to 100%">100%</button>
+            <button id="btn-zoom-fit" title="Fit Diagram into Viewport">Fit</button>
+          </div>
+
+          <div style="display: flex; align-items: center; gap: 8px;">
+            <span style="font-size: 11px; color: var(--text-dim); text-transform: uppercase; font-weight: 600;">Filename:</span>
+            <input type="text" id="filename-input" value="bracelet_pricing_erd" style="background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-main); padding: 4px 8px; border-radius: 4px; font-size: 12px; width: 180px; font-family: var(--font-mono);" />
+            <span style="font-size: 12px; color: var(--text-dim);">.png</span>
+          </div>
+        </div>
+
+        <div class="canvas-container" id="canvas-container">
+          <div class="canvas-bg"></div>
+          <div class="canvas-stage" id="canvas-stage">
+            <div id="mermaid-output"></div>
+          </div>
+          <div class="error-box" id="error-box"></div>
+        </div>
+      </section>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div class="toast" id="toast">
+      <span class="toast-icon">✓</span>
+      <div class="toast-content">
+        <div class="toast-title" id="toast-title">File Saved</div>
+        <div class="toast-msg" id="toast-msg">Saved to ~/Downloads</div>
+      </div>
+      <button class="toast-btn" id="toast-action-btn">Open Folder</button>
+    </div>
+  </div>
+
+  <script src="./src/main.js" type="module"></script>
+</body>
+</html>
